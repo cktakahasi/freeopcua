@@ -51,7 +51,7 @@ std::vector<T> ToVector(const object & list)
   for (std::size_t i = 0; i < listSize; ++i)
     {
       const object & element = list[i];
-      const T & value = extract<T>(element)();
+      T value = extract<T>(element)();  // Changed from const T & to T to avoid potential issues with bool extraction
       result.push_back(value);
     }
 
